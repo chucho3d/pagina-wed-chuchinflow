@@ -1,0 +1,510 @@
+/* =========================
+   VIDEO DE FONDO
+========================= */
+
+.video-fondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.video-fondo iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120vw;
+    height: 120vh;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+/* =========================
+   GENERAL
+========================= */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* 👇 BAJÉ EL CONTENIDO (antes 150px) */
+.principal {
+    width: 90%;
+    max-width: 1200px;
+    margin: 220px auto 50px auto; /* antes 150px */
+    padding: 40px 60px;
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================
+   CONTENEDOR DE CAJAS
+========================= */
+
+.contenedor {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+/* =========================
+   CAJAS
+========================= */
+
+.caja {
+    width: 260px;
+    padding: 20px;
+    background: rgba(2, 21, 29, 0.9);
+    border-radius: 20px;
+    text-align: center;
+    transition: 0.4s;
+    box-shadow: 0 8px 20px rgba(7, 102, 73, 0.3);
+    cursor: pointer;
+}
+
+.caja:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(23, 70, 44, 0.6);
+    background: #08472a;
+}
+
+.caja::before {
+    content: "★";
+    display: block;
+    font-size: 50px;
+    color: #125175;
+    margin-bottom: 10px;
+}
+
+.caja h3 {
+    color: #13c4b0;
+}
+
+.caja p {
+    color: white;
+}
+
+/* =========================
+   SEMAFORO
+========================= */
+
+.semaforo {
+    width: 120px;
+    padding: 20px;
+    background: #222;
+    border-radius: 20px;
+    margin: 20px auto;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+.luz {
+    width: 70px;
+    height: 70px;
+    margin: 15px auto;
+    border-radius: 50%;
+    background: #444;
+}
+
+.rojo { animation: rojo 9s infinite; }
+.amarillo { animation: amarillo 9s infinite; }
+.verde { animation: verde 9s infinite; }
+
+/* =========================
+   ANIMACIONES SEMAFORO
+========================= */
+
+@keyframes rojo {
+    0%, 30% {
+        background: red;
+        box-shadow: 0 0 20px red, 0 0 40px red;
+    }
+    31%, 100% {
+        background: #440000;
+        box-shadow: none;
+    }
+}
+
+@keyframes amarillo {
+    0%, 30% {
+        background: #444;
+        box-shadow: none;
+    }
+    31%, 60% {
+        background: gold;
+        box-shadow: 0 0 20px gold, 0 0 40px gold;
+    }
+    61%, 100% {
+        background: #444;
+        box-shadow: none;
+    }
+}
+
+@keyframes verde {
+    0%, 60% {
+        background: #444;
+        box-shadow: none;
+    }
+    61%, 100% {
+        background: limegreen;
+        box-shadow: 0 0 20px limegreen, 0 0 40px limegreen;
+    }
+}
+
+/* =========================
+   CAJA LARGA
+========================= */
+
+.caja-larga {
+    width: 90%;
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 25px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    transition: 0.4s;
+}
+
+.caja-larga:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 35px rgba(0,0,0,0.4);
+}
+
+.caja-larga h2 {
+    color: #39a900;
+}
+
+.caja-larga p {
+    color: #333;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+/* =========================
+   CAJA TEXTO
+========================= */
+
+.caja-texto {
+    width: 90%;
+    max-width: 800px;
+    margin: 25px auto;
+    padding: 25px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    transition: 0.4s;
+}
+
+.caja-texto:hover {
+    transform: scale(1.03);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.35);
+}
+
+.caja-texto h2 {
+    color: #39a900;
+    font-size: 32px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.4),
+                 0 0 10px rgba(57,169,0,0.6);
+}
+
+.caja-texto p {
+    color: #333;
+    line-height: 1.8;
+}
+.caja-inset {
+    width: 90%;
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 40px 25px;
+    background: #0b0f14;
+    border-radius: 20px;
+
+    /* efecto inset */
+    box-shadow: inset 0 0 20px rgba(0, 255, 200, 0.15),
+                0 10px 25px rgba(0, 0, 0, 0.4);
+
+    text-align: center;
+}
+
+/* =========================
+   CAJA INSET
+========================= */
+
+.caja-inset {
+    width: 90%;
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 50px 25px;
+
+    background: #0b0f14;
+    border-radius: 20px;
+
+    /* efecto inset */
+    box-shadow: inset 0 0 25px rgba(0, 255, 200, 0.2),
+                0 10px 30px rgba(0, 0, 0, 0.5);
+
+    text-align: center;
+    transition: 0.4s;
+}
+
+.caja-inset:hover {
+    transform: translateY(-5px);
+    box-shadow: inset 0 0 35px rgba(0, 255, 200, 0.25),
+                0 15px 35px rgba(0, 0, 0, 0.6);
+}
+
+/* =========================
+   TEXTO CON GRADIENTE
+========================= */
+
+.caja-inset h2 {
+    font-size: 34px;
+    font-weight: bold;
+
+    background: linear-gradient(90deg, #00ffd5, #0066ff, #00ff88);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    /* sombra para profundidad */
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* =========================
+   FRASE
+========================= */
+
+.caja-inset p {
+    font-size: 18px;
+    color: #ffffffcc;
+    margin-top: 15px;
+    line-height: 1.6;
+
+    text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================
+   CELULAR ANIME RPG
+========================= */
+
+.phone {
+    width: 320px;
+    height: 600px;
+
+    background: linear-gradient(180deg, #0b0f1a, #070913);
+
+    border-radius: 40px;
+
+    border: 1px solid rgba(138, 43, 226, 0.4);
+
+    box-shadow:
+        0 0 25px rgba(138, 43, 226, 0.25),
+        0 0 40px rgba(0, 170, 255, 0.15),
+        inset 0 0 25px rgba(0, 0, 0, 0.8);
+
+    padding: 30px 20px;
+
+    text-align: center;
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* aura anime */
+.phone::before {
+    content: "";
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    top: 0;
+    left: 0;
+
+    background: radial-gradient(
+        circle at top,
+        rgba(138, 43, 226, 0.18),
+        transparent 60%
+    );
+
+    pointer-events: none;
+}
+
+/* =========================
+   TITULOS
+========================= */
+
+.title {
+    color: #c7a6ff;
+
+    font-size: 22px;
+    letter-spacing: 4px;
+
+    text-shadow:
+        0 0 10px rgba(138, 43, 226, 0.6),
+        0 0 20px rgba(0, 170, 255, 0.2);
+}
+
+.signin {
+    color: #7ab6ff;
+
+    margin-bottom: 20px;
+
+    letter-spacing: 3px;
+
+    text-shadow:
+        0 0 10px rgba(122, 182, 255, 0.4);
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form input {
+    padding: 12px;
+
+    border-radius: 10px;
+
+    background: #0a0c14;
+
+    border: 1px solid rgba(138, 43, 226, 0.4);
+
+    color: #e6ddff;
+
+    outline: none;
+
+    transition: 0.3s;
+}
+
+.form input:focus {
+    border-color: #7ab6ff;
+    box-shadow:
+        0 0 10px rgba(122, 182, 255, 0.4),
+        0 0 10px rgba(138, 43, 226, 0.3);
+}
+
+/* =========================
+   BOTONES
+========================= */
+
+.check {
+    padding: 10px;
+    border-radius: 10px;
+
+    background: transparent;
+
+    border: 1px solid #c7a6ff;
+
+    color: #c7a6ff;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.check:hover {
+    background: #c7a6ff;
+    color: #05060a;
+}
+
+.login {
+    padding: 12px;
+    border-radius: 10px;
+
+    background: linear-gradient(90deg, #7ab6ff, #c7a6ff);
+
+    border: none;
+
+    color: #05060a;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.login:hover {
+    box-shadow:
+        0 0 15px rgba(199, 166, 255, 0.5),
+        0 0 15px rgba(122, 182, 255, 0.4);
+}
+
+/* =========================
+   TERMINOS
+========================= */
+
+.terms {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 12px;
+
+    color: #2f2988;
+}
+
+.terms input {
+    accent-color: #2c93b3;
+}
+
+/* =========================
+   VIDEO FOOTER
+========================= */
+
+.video-footer {
+    width: 100%;
+    height: 120px;
+
+    margin-top: 15px;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(31, 47, 141, 0.815);
+
+    box-shadow:
+        0 0 15px rgba(53, 17, 87, 0.2),
+        inset 0 0 10px rgba(0, 0, 0, 0.6);
+
+    position: relative;
+}
+
+.video-footer iframe {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 180%;
+    height: 180%;
+
+    transform: translate(-50%, -50%) scale(1.1);
+
+    border: none;
+
+    pointer-events: none;
+
+    filter: brightness(0.8) contrast(1.3) saturate(1.2);
+
+    animation: zoomMove 8s ease-in-out infinite;
+}
+
+@keyframes zoomMove {
+    0% { transform: translate(-50%, -50%) scale(1.1); }
+    50% { transform: translate(-48%, -52%) scale(1.2); }
+    100% { transform: translate(-50%, -50%) scale(1.1); }
+}
