@@ -930,3 +930,567 @@ body {
 .modo-auto {
     overflow: auto; 
 }
+/* EL CONTENEDOR PADRE: Mapea el terreno de juego */
+.sector-espacial-unico {
+    position: relative; /* OBLIGATORIO: Detiene a las cajas absolute para que no se salgan a toda la pantalla */
+    width: 100%;
+    max-width: 650px;
+    height: 400px;      /* Altura fija para notar el espacio vacío */
+    background-color: #0b0f19;
+    border: 2px solid #1e293b;
+    border-radius: 16px;
+    margin: 40px auto;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* ESTILO BASE GENERAL PARA LAS 5 CAJAS */
+.caja-satelite {
+    position: absolute; /* OBLIGATORIO: Permite dar coordenadas milimétricas */
+    width: 150px;
+    background-color: #1e293b;
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    padding: 12px;
+    color: #e2e8f0;
+    box-sizing: border-box;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.caja-satelite h4 {
+    margin: 0 0 4px 0;
+    color: #38bdf8;
+    font-size: 14px;
+}
+
+.caja-satelite p {
+    margin: 0;
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+
+/* ===================================================
+   COORDENADAS EXACTAS (El truco de la posición)
+   =================================================== */
+
+/* Separadas a 20px de cada borde correspondiente */
+.esquina-sup-izq {
+    top: 20px;
+    left: 20px;
+}
+
+.esquina-sup-der {
+    top: 20px;
+    right: 20px;
+}
+
+.esquina-inf-izq {
+    bottom: 20px;
+    left: 20px;
+}
+
+.esquina-inf-der {
+    bottom: 20px;
+    right: 20px;
+}
+
+/* EL CENTRO TOTAL */
+.centro-absoluto {
+    top: 50%;
+    left: 50%;
+    /* TRUCO MAESTRO: top y left al 50% mueven la esquina de la caja al centro. 
+       'transform' empuja la caja hacia atrás la mitad de su propio tamaño para centrarla al 100% */
+    transform: translate(-50%, -50%); 
+    
+    /* Un toque de color diferente para resaltar el centro */
+    border-color: #f59e0b;
+    background-color: #2d1f10;
+}
+
+.centro-absoluto h4 {
+    color: #f59e0b;
+}
+/* Contenedor simulado para darte espacio de hacer scroll */
+.modulo-bitacora-scroll {
+    max-width: 600px;
+    margin: 20px auto;
+    background-color: #0b0f19;
+    border: 1px solid #1e293b;
+    border-radius: 12px;
+    padding: 25px;
+    color: #94a3b8;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.modulo-bitacora-scroll h2 {
+    color: #e2e8f0;
+    margin-top: 0;
+}
+
+/* Bloques de relleno para forzar que la página sea larga */
+.linea-reporte {
+    background-color: #1e293b;
+    padding: 20px;
+    margin: 25px 0;
+    border-radius: 8px;
+    color: #f1f5f9;
+    border-left: 4px solid #38bdf8;
+}
+
+
+/* ===================================================
+   EL TRUCO MAESTRO: POSICIONAMIENTO FIJO
+   =================================================== */
+
+.hud-soporte-vital-fijo {
+    position: fixed; /* OBLIGATORIO: Se pega a la pantalla, ignora el scroll */
+    bottom: 20px;    /* Clavado a 20px de la parte inferior de la pantalla */
+    right: 20px;     /* Clavado a 20px de la parte derecha de la pantalla */
+    
+    /* Estilos visuales del Widget */
+    width: 200px;
+    background-color: rgba(15, 23, 42, 0.9); /* Fondo oscuro semi-transparente */
+    border: 2px solid #22c55e; /* Borde verde de estado "OK" */
+    backdrop-filter: blur(8px); /* Efecto cristal esmerilado detras */
+    border-radius: 12px;
+    padding: 15px;
+    color: #ffffff;
+    box-shadow: 0 10px 25px rgba(34, 197, 94, 0.2);
+    z-index: 9999; /* Se asegura de flotar por encima de absolutamente TODO */
+    font-family: monospace;
+}
+
+/* Animación del pulso médico verde */
+.indicador-pulso {
+    width: 10px;
+    height: 10px;
+    background-color: #22c55e;
+    border-radius: 50%;
+    float: left;
+    margin-top: 4px;
+    margin-right: 10px;
+    animation: latidoCosmico 1.5s infinite ease-in-out;
+}
+
+.datos-hud h4 {
+    margin: 0 0 8px 0;
+    color: #22c55e;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.datos-hud p {
+    margin: 4px 0;
+    font-size: 12px;
+    color: #cbd5e1;
+}
+
+@keyframes latidoCosmico {
+    0% { transform: scale(0.9); opacity: 0.6; }
+    50% { transform: scale(1.2); opacity: 1; box-shadow: 0 0 10px #22c55e; }
+    100% { transform: scale(0.9); opacity: 0.6; }
+}
+/* ==========================================
+   CONFIGURACIÓN Y TRASFONDO GENERAL 
+   ========================================== */
+.laboratorio-flotantes-total {
+    max-width: 650px;
+    margin: 30px auto;
+    font-family: system-ui, -apple-system, sans-serif;
+    padding: 10px;
+}
+
+/* Las tres cajas contenedoras independientes */
+.caja-aislada-cosmos {
+    background-color: #0b0f19;
+    border: 1px solid #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    
+    /* El truco de oro: Evita que las cajas colapsen por culpa de los floats internos */
+    overflow: hidden; 
+}
+
+.titulo-cosmos-ejemplo {
+    margin: 0 0 15px 0;
+    color: #38bdf8;
+    font-size: 16px;
+    border-bottom: 1px solid #1e293b;
+    padding-bottom: 8px;
+}
+
+.texto-cosmos-relleno {
+    color: #94a3b8;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   PROPIEDADES DE FLOTACIÓN (MÓDULOS)
+   ========================================== */
+
+/* 1. Flotación Izquierda */
+.bloque-flotante-izq {
+    float: left;
+    background-color: #2563eb;
+    color: #ffffff;
+    padding: 12px 18px;
+    margin-right: 15px; /* Empuja el texto a la derecha para que no se pegue */
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* 2. Flotación Derecha */
+.bloque-flotante-der {
+    float: right;
+    background-color: #ea580c;
+    color: #ffffff;
+    padding: 12px 18px;
+    margin-left: 15px; /* Empuja el texto a la izquierda para que no se pegue */
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* 3. Limpieza de Flotación Derecha */
+.bloque-con-clear-right {
+    clear: right; /* ¡ORDEN CÓSMICA! Impide ponerse al lado de un float: right */
+    
+    background-color: #16a34a;
+    color: #ffffff;
+    padding: 14px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 14px;
+    text-align: center;
+    margin-top: 15px;
+    box-shadow: 0 4px 10px rgba(22, 163, 74, 0.2);
+}
+.interfaz-gamer {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: rgba(20, 15, 35, 0.7);
+    border: 2px solid #bd00ff; /* Borde morado neón */
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 0 20px rgba(189, 0, 255, 0.2), 
+                inset 0 0 15px rgba(0, 240, 255, 0.1);
+}
+
+.hud-header {
+    text-align: center;
+    border-bottom: 2px dashed #bd00ff;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.hud-header h1 {
+    font-size: 28px;
+    color: #fff;
+    text-shadow: 0 0 10px #00f0ff, 0 0 20px #bd00ff;
+    margin: 0 0 5px 0;
+}
+
+.hud-header p {
+    color: #bd00ff;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+
+/* ==========================================
+   SISTEMA DE COLUMNAS (Aquí está el truco)
+========================================== */
+.bitacora-columnas {
+    column-count: 3;       /* Dividimos el texto en 3 columnas */
+    column-gap: 35px;      /* Separación entre cada columna */
+    column-rule: 1px solid rgba(0, 240, 255, 0.2); /* Línea divisoria neón */
+    
+    /* ----------------------------------------------------
+       PROPIEDAD: COLUMN-FILL
+       'balance': Reparte el texto por igual en las 3 columnas.
+       'auto': Llena la columna 1 a tope, luego la 2, luego la 3.
+       ---------------------------------------------------- */
+    column-fill: balance; 
+    
+    text-align: justify;
+    line-height: 1.6;
+    color: #e2e8f0; /* Texto gris claro para que no canse la vista */
+}
+
+
+/* ==========================================
+   PROPIEDAD: COLUMN-SPAN (EL ROMPE-COLUMNAS)
+========================================== */
+.alerta-global {
+    /* Hace que este bloque ignore las columnas y cruce de izquierda a derecha */
+    column-span: all; 
+    
+    background: linear-gradient(90deg, #bd00ff, #00f0ff);
+    color: #000;
+    font-weight: bold;
+    text-align: center;
+    padding: 20px;
+    margin: 25px 0;
+    border-radius: 6px;
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+}
+
+.alerta-global h2 {
+    margin: 0 0 5px 0;
+    font-size: 20px;
+}
+
+
+/* ==========================================
+   ESTILOS DE LAS IMÁGENES DENTRO DE COLUMNAS
+========================================== */
+.contenedor-img {
+    break-inside: avoid; /* Evita que la imagen se parta a la mitad entre dos columnas */
+    margin-bottom: 20px;
+    background: #120e24;
+    padding: 8px;
+    border: 1px solid #00f0ff;
+    border-radius: 6px;
+}
+
+.img-espacio {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+    filter: saturate(1.3) contrast(1.1); /* Efecto más cyber-gamer */
+}
+
+.img-tag {
+    display: block;
+    font-size: 11px;
+    color: #00f0ff;
+    text-align: center;
+    margin-top: 6px;
+    font-family: monospace;
+}
+
+.parrafo-intro {
+    font-weight: bold;
+    color: #00f0ff;
+}
+.interfaz-gamer {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #0d0914;
+    border: 2px solid #00f0ff;
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 0 25px rgba(0, 240, 255, 0.15);
+}
+
+.hud-header {
+    border-bottom: 2px solid #00f0ff;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+.hud-header h1 {
+    font-size: 24px;
+    margin: 0;
+    color: #fff;
+    text-shadow: 0 0 8px #00f0ff;
+}
+
+.hud-header p {
+    font-size: 13px;
+    color: #bd00ff;
+    margin: 5px 0 0 0;
+    letter-spacing: 1px;
+}
+
+/* ==========================================
+   CONFIGURACIÓN MAESTRA DE COLUMNAS
+========================================== */
+.panel-columnas {
+    column-count: 3;          /* Forzamos 3 columnas fijas */
+    column-gap: 40px;         /* Espacio entre columnas */
+    column-rule: 2px dashed rgba(189, 0, 255, 0.3); /* Separador morado */
+    
+    /* Nota: Usamos column-fill: auto para que las propiedades break funcionen de forma estricta */
+    column-fill: auto; 
+    text-align: justify;
+}
+
+.bloque-informe {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    /* Evita que un módulo se rompa feamente a la mitad al final de una columna */
+    break-inside: avoid; 
+}
+
+.titulo-modulo {
+    margin-top: 0;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.bloque-informe p {
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+code {
+    background: #241432;
+    color: #ff00ff;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   LA MAGIA DE LOS BREAKS DE COLUMNA
+========================================== */
+
+/* EJEMPLO 1: Fuerza a este elemento a saltar al inicio de la siguiente columna */
+.text-break-before {
+    break-before: column;
+    border-color: #ff0055;
+    box-shadow: 0 0 10px rgba(255, 0, 85, 0.2);
+}
+
+/* EJEMPLO 2: Fuerza a que lo que venga DESPUÉS de este elemento vaya a la siguiente columna */
+.text-break-after {
+    break-after: column;
+    border-color: #ffaa00;
+    box-shadow: 0 0 10px rgba(255, 170, 0, 0.2);
+}
+.titulo-ejercicio {
+    color: #00f0ff;
+    text-shadow: 0 0 10px #00f0ff;
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+/* ==========================================
+   EL LIENZO TEAL (Contenedor Grande de la Foto)
+========================================== */
+.lienzo-teal {
+    position: relative; /* Base de control para la barra verde */
+    background-color: #004d49; /* Teal oscuro de fondo */
+    border: 2px solid #00ffcc;
+    width: 100%;
+    max-width: 900px;
+    height: 500px;
+    margin-top: 40px;
+    padding: 20px;
+    box-sizing: border-box;
+    border-radius: 6px;
+    box-shadow: 0 0 20px rgba(0, 255, 204, 0.15);
+}
+
+/* ==========================================
+   EL CONTENEDOR AZUL (Zona de Operaciones)
+========================================== */
+.contenedor-azul {
+    position: relative; /* ¡CLAVE! Hace que la caja rosa (absolute) no se escape de aquí dentro */
+    background-color: #0033ff; /* Azul brillante */
+    border: 1px solid #00f0ff;
+    width: 90%;
+    height: 260px;
+    margin: 20px auto 0 auto;
+    padding: 15px;
+    box-sizing: border-box;
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.5);
+}
+
+/* BASE ESTÁNDAR PARA TODAS LAS CAJAS */
+.caja {
+    width: 80px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+
+/* ==========================================
+   CADA COMPORTAMIENTO DE POSICIÓN (SEGÚN LA FOTO)
+========================================== */
+
+/* 1. RELATIVE (Roja) */
+.caja.relative {
+    position: relative;
+    background-color: #ff2a4b; /* Rojo gamer */
+    color: #fff;
+    top: 5px;   /* Se desplaza ligeramente sin alterar a los demás */
+    left: 10px;
+    z-index: 10; /* Se superpone elegantemente al bloque azul */
+}
+
+/* 2. STICKY (Blanca) */
+.caja.sticky {
+    position: sticky;
+    top: 20px; /* Al hacer scroll hacia abajo, se quedará clavada al llegar aquí */
+    background-color: #ffffff;
+    color: #000;
+    float: left; /* Flota a la izquierda como se ve en la slide */
+}
+
+/* 3. ABSOLUTE (Rosada) */
+.caja.absolute {
+    position: absolute;
+    background-color: #ff94b8; /* Rosa/Clavel de la foto */
+    color: #000;
+    right: 40px; /* Calculado milimétricamente respecto a su padre azul */
+    bottom: 40px;
+}
+
+/* 4. BARRA DE INSTRUCTOR (Verde) */
+.barra-instructor {
+    position: absolute;
+    bottom: 80px;
+    left: 0;
+    width: 100%;
+    background-color: #00cc44; /* Verde puro */
+    color: #000;
+    font-weight: bold;
+    text-align: center;
+    padding: 6px 0;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* 5. STATIC (Naranja) */
+.caja.static {
+    position: static; /* Comportamiento por defecto del navegador */
+    background-color: #ff6a00; /* Naranja */
+    color: #fff;
+    margin-top: 80px; /* Empujada hacia abajo por el flujo natural */
+}
+
+/* 6. FIXED (Amarilla) */
+.caja.fixed {
+    position: fixed;
+    background-color: #e6c300; /* Amarillo oscuro gamer */
+    color: #000;
+    bottom: 15px; /* Siempre pegada a la pantalla real abajo a la derecha */
+    right: 15px;
+    width: 90px;
+    height: 70px;
+    z-index: 999; /* Máxima prioridad de renderizado */
+    border: 2px solid #fff;
+}
