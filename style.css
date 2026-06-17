@@ -508,3 +508,425 @@ body {
     50% { transform: translate(-48%, -52%) scale(1.2); }
     100% { transform: translate(-50%, -50%) scale(1.1); }
 }
+.contenedor-ejemplo {
+    background-color: #1e293b;
+    padding: 25px;
+    border-radius: 15px;
+    max-width: 500px;
+    margin: 30px auto;
+    font-family: Arial, sans-serif;
+    color: white;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+}
+
+.contenedor-ejemplo h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+/* Ocultamos los checkboxes para que no se vean en la pantalla */
+.checkbox-truco {
+    display: none;
+}
+
+/* Estilizamos el <label> para que parezca un botón real */
+.btn-accion {
+    display: inline-block;
+    padding: 10px 15px;
+    background-color: #38bdf8;
+    color: #0f172a;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 15px;
+    user-select: none; /* Evita que se seleccione el texto al hacer doble clic */
+    transition: 0.2s;
+}
+
+.btn-accion:hover {
+    background-color: #0ea5e9;
+}
+
+.btn-violeta {
+    background-color: #a78bfa;
+}
+
+.btn-violeta:hover {
+    background-color: #8b5cf6;
+}
+
+/* Estilos base de las cajas de texto */
+.caja {
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 6px;
+    font-weight: bold;
+    text-align: center;
+    color: #0f172a;
+}
+
+/* Colores */
+.v-1, .v-3 { background-color: #bae6fd; }
+.v-2 { background-color: #ef4444; color: white; } 
+
+.h-1, .h-3 { background-color: #ddd6fe; }
+.h-2 { background-color: #ef4444; color: white; }
+
+
+/* ===================================================
+   LA MAGIA DE CSS: DETECTAR EL CLICK SIN JAVASCRIPT
+   =================================================== */
+
+/* Cuando el checkbox de Display se marca, busca la caja 'v-2' que está después y ocúltala */
+#control-display:checked ~ .v-2 {
+    display: none;
+}
+
+/* Cuando el checkbox de Visibility se marca, busca la caja 'h-2' que está después y hazla invisible */
+#control-visibility:checked ~ .h-2 {
+    visibility: hidden;
+}
+/* Ocultamos los checkboxes del sistema */
+.chk-oculto {
+    display: none !important;
+}
+
+/* Contenedor Grid independiente */
+.zona-grid-limpia {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    max-width: 450px;
+    margin: 20px auto;
+    font-family: Arial, sans-serif;
+}
+
+/* Tarjetas o cajas de texto limpias */
+.tarjeta-num {
+    position: relative;
+    background-color: #3b82f6;
+    color: white;
+    height: 100px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.num-centro {
+    font-size: 32px;
+    font-weight: bold;
+    pointer-events: none; /* Evita interferencias al hacer clic */
+}
+
+/* Capas invisibles que cubren TODA la caja */
+.capa-click-total {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+/* Por defecto, la segunda capa está desactivada */
+.segunda-fase {
+    display: none;
+}
+
+
+/* ===================================================
+   LÓGICA DE CLICS EN CADENA (CSS PURO)
+   =================================================== */
+
+/* PRIMER CLIC: Aplica visibility: hidden a la caja correspondiente */
+#ocultar-1:checked ~ .t-1 { visibility: hidden; }
+#ocultar-2:checked ~ .t-2 { visibility: hidden; }
+#ocultar-3:checked ~ .t-3 { visibility: hidden; }
+#ocultar-4:checked ~ .t-4 { visibility: hidden; }
+#ocultar-5:checked ~ .t-5 { visibility: hidden; }
+#ocultar-6:checked ~ .t-6 { visibility: hidden; }
+#ocultar-7:checked ~ .t-7 { visibility: hidden; }
+#ocultar-8:checked ~ .t-8 { visibility: hidden; }
+#ocultar-9:checked ~ .t-9 { visibility: hidden; }
+
+/* Cuando se hace el primer clic, se activa la segunda capa invisible sobre el hueco */
+.chk-oculto:checked ~ .tarjeta-num .primera-fase { display: none; }
+.chk-oculto:checked ~ .tarjeta-num .segunda-fase { display: block !important; visibility: visible !important; }
+
+/* SEGUNDO CLIC: Al presionar el espacio invisible, aplica display: none y reajusta el grid */
+#borrar-1:checked ~ .t-1 { display: none !important; }
+#borrar-2:checked ~ .t-2 { display: none !important; }
+#borrar-3:checked ~ .t-3 { display: none !important; }
+#borrar-4:checked ~ .t-4 { display: none !important; }
+#borrar-5:checked ~ .t-5 { display: none !important; }
+#borrar-6:checked ~ .t-6 { display: none !important; }
+#borrar-7:checked ~ .t-7 { display: none !important; }
+#borrar-8:checked ~ .t-8 { display: none !important; }
+#borrar-9:checked ~ .t-9 { display: none !important; }
+
+/* Aislamiento y diseño del contenedor general */
+.modulo-memoria-tablero {
+    max-width: 420px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: #1e1e24;
+    border-radius: 20px;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+    font-family: Arial, sans-serif;
+}
+
+/* Ocultamos los checkboxes que controlan la lógica */
+.mecanismo-check {
+    display: none !important;
+}
+
+/* SISTEMA DE TIEMPO (Crece constantemente para medir cuánto tardas) */
+.marcador-tiempo-flexible {
+    margin-bottom: 20px;
+}
+.marcador-tiempo-flexible .texto-tiempo {
+    color: #a1a1aa;
+    font-size: 14px;
+    display: block;
+    margin-bottom: 5px;
+}
+.riel-barra-tiempo {
+    width: 100%;
+    height: 12px;
+    background-color: #27272a;
+    border-radius: 6px;
+    overflow: hidden;
+}
+.linea-progreso-reloj {
+    height: 100%;
+    width: 0%;
+    background-color: #3b82f6;
+    /* La barra tardará 90 segundos en llenarse simulando el avance del tiempo */
+    animation: temporizadorFlujo 90s linear forwards; 
+}
+
+@keyframes temporizadorFlujo {
+    0% { width: 0%; background-color: #10b981; }
+    50% { background-color: #eab308; }
+    100% { width: 100%; background-color: #ef4444; }
+}
+
+/* TABLERO FIJO REJILLA */
+.rejilla-fija-memoria {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    position: relative;
+}
+
+/* DISEÑO DE LAS CASILLAS DE TEXTO/POSTALES */
+.casilla-postal {
+    height: 110px;
+    background-color: #27272a;
+    border-radius: 12px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transition: background-color 0.3s;
+}
+
+/* LA TAPA AZUL (Misterio de la casilla) */
+.cubierta-azul-tapa {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    cursor: pointer;
+    z-index: 5;
+    user-select: none;
+    transition: opacity 0.2s;
+}
+
+/* El emoji que vive dentro */
+.figura-emoji {
+    font-size: 36px;
+    z-index: 1;
+    user-select: none;
+}
+
+
+/* ===================================================
+   LÓGICA INTERACTIVA DE MEMORIA REAL (CSS PURO)
+   =================================================== */
+
+/* REVELAR AL HACER CLIC: Si el jugador presiona una carta, la tapa se oculta */
+#capa-gato-1:checked ~ .rejilla-fija-memoria .pos-gato-1 .cubierta-azul-tapa,
+#capa-gato-2:checked ~ .rejilla-fija-memoria .pos-gato-2 .cubierta-azul-tapa,
+#capa-perro-1:checked ~ .rejilla-fija-memoria .pos-perro-1 .cubierta-azul-tapa,
+#capa-perro-2:checked ~ .rejilla-fija-memoria .pos-perro-2 .cubierta-azul-tapa,
+#capa-leon-1:checked ~ .rejilla-fija-memoria .pos-leon-1 .cubierta-azul-tapa,
+#capa-leon-2:checked ~ .rejilla-fija-memoria .pos-leon-2 .cubierta-azul-tapa,
+#capa-zorro-1:checked ~ .rejilla-fija-memoria .pos-zorro-1 .cubierta-azul-tapa,
+#capa-zorro-2:checked ~ .rejilla-fija-memoria .pos-zorro-2 .cubierta-azul-tapa,
+#capa-estrella:checked ~ .rejilla-fija-memoria .pos-estrella .cubierta-azul-tapa {
+    opacity: 0;
+    pointer-events: none; /* Evita clics repetidos mientras esté sola */
+}
+
+/* PAREJA ENCONTRADA: Si ambas cartas idénticas están activas, se vuelven VERDES 
+   y se bloquean de por vida (pointer-events: none) para que no se puedan volver a tapar */
+#capa-gato-1:checked ~ #capa-gato-2:checked ~ .rejilla-fija-memoria .pos-gato-1,
+#capa-gato-1:checked ~ #capa-gato-2:checked ~ .rejilla-fija-memoria .pos-gato-2,
+#capa-perro-1:checked ~ #capa-perro-2:checked ~ .rejilla-fija-memoria .pos-perro-1,
+#capa-perro-1:checked ~ #capa-perro-2:checked ~ .rejilla-fija-memoria .pos-perro-2,
+#capa-leon-1:checked ~ #capa-leon-2:checked ~ .rejilla-fija-memoria .pos-leon-1,
+#capa-leon-1:checked ~ #capa-leon-2:checked ~ .rejilla-fija-memoria .pos-leon-2,
+#capa-zorro-1:checked ~ #capa-zorro-2:checked ~ .rejilla-fija-memoria .pos-zorro-1,
+#capa-zorro-1:checked ~ #capa-zorro-2:checked ~ .rejilla-fija-memoria .pos-zorro-2 {
+    background-color: #15803d !important;
+    pointer-events: none !important; 
+}
+
+/* Caso especial de la Estrella: al ser única, cambia a dorado y se bloquea sola */
+#capa-estrella:checked ~ .rejilla-fija-memoria .pos-estrella {
+    background-color: #a16207 !important;
+    pointer-events: none !important;
+}
+
+/* VOLVER A LA NORMALIDAD: Si el jugador abrió dos cartas que no coinciden, 
+   las devuelve a la normalidad volviendo a hacerles clic encima. Como el "pointer-events: none" 
+   solo se activa si forman pareja, las cartas erróneas quedan libres para encenderse y apagarse. */
+
+
+/* ===================================================
+   DETENER TIEMPO Y MOSTRAR VICTORIA
+   =================================================== */
+
+/* Si los 9 interruptores están encendidos al mismo tiempo, el reloj se CONGELA en seco */
+#capa-gato-1:checked ~ #capa-gato-2:checked ~ 
+#capa-perro-1:checked ~ #capa-perro-2:checked ~ 
+#capa-leon-1:checked ~ #capa-leon-2:checked ~ 
+#capa-zorro-1:checked ~ #capa-zorro-2:checked ~ 
+#capa-estrella:checked ~ .marcador-tiempo-flexible .linea-progreso-reloj {
+    animation-play-state: paused !important;
+    background-color: #10b981 !important;
+}
+
+/* Mostrar pantalla de victoria */
+.bloque-ganador-alerta {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(21, 128, 61, 0.95);
+    color: white;
+    border-radius: 12px;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 20;
+}
+
+#capa-gato-1:checked ~ #capa-gato-2:checked ~ 
+#capa-perro-1:checked ~ #capa-perro-2:checked ~ 
+#capa-leon-1:checked ~ #capa-leon-2:checked ~ 
+#capa-zorro-1:checked ~ #capa-zorro-2:checked ~ 
+#capa-estrella:checked ~ .rejilla-fija-memoria .bloque-ganador-alerta {
+    display: flex !important;
+}
+/* Contenedor maestro tipo dashboard de astronomía */
+.panel-control-cosmos {
+    max-width: 900px;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 80px; /* Margen amplio para que el modo visible no altere visualmente las cajas de abajo */
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    padding: 15px;
+}
+
+/* Tarjetas contenedoras */
+.tarjeta-galactica {
+    background-color: #0b0f19;
+    border: 1px solid #1e293b;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+.titulo-cosmos {
+    margin: 0 0 8px 0;
+    color: #38bdf8; /* Azul espacial brillante */
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.descripcion-cosmos {
+    font-size: 13px;
+    color: #94a3b8;
+    margin: 0 0 20px 0;
+    min-height: 40px;
+    line-height: 1.4;
+}
+
+/* EL VISOR: Caja con límites estrictos fijados en 160px */
+.visor-espacial {
+    width: 100%;
+    height: 160px; 
+    border: 2px solid #38bdf8;
+    background-color: #020617;
+    padding: 15px;
+    border-radius: 8px;
+    box-sizing: border-box; /* Protege el cálculo de tamaño */
+}
+
+/* Texto de bitácora interno */
+.bitacora-texto {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #e2e8f0;
+    margin: 0 0 12px 0;
+}
+
+/* Imagen del universo configurada para forzar el desborde */
+.foto-universo {
+    display: block;
+    width: 100%;
+    height: 200px; /* Altura mayor a la del contenedor (160px) para romper la caja */
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+
+/* ===================================================
+   COMPORTAMIENTOS DEL OVERFLOW CÓSMICO
+   =================================================== */
+
+/* Muestra la foto saliéndose de los bordes e invadiendo tu página */
+.modo-visible {
+    overflow: visible; 
+}
+
+/* Corta la foto de la nebulosa al ras del borde inferior de forma limpia */
+.modo-hidden {
+    overflow: hidden; 
+}
+
+/* Pone barras fijas. Podrás navegar el cosmos arrastrando los controles */
+.modo-scroll {
+    overflow: scroll; 
+}
+
+/* El sistema ideal: genera una barra elegante solo cuando detecta que la foto no cabe */
+.modo-auto {
+    overflow: auto; 
+}
